@@ -76,3 +76,12 @@ Full mode generates the tables and figure in `outputs/`. For a smaller grid and 
 Run the unit tests with `python -m unittest discover -s tests -v`. To reproduce in Colab, open [the notebook](https://colab.research.google.com/github/AdvancedJaz/fin410-bank-marketing/blob/main/FIN410_Project_2_Bank_Marketing.ipynb) and choose **Runtime → Run all**. The notebook uses the same download and modeling entry points.
 
 See [the AI assistance record](ai_log/README.md) and [the coding prompt sent to Codex](ai_log/coding-task.md) for the scope of generated work.
+
+## Before final submission
+
+This repository currently contains the tested code, notebook, environment pins, saved results, and AI assistance record. It is a technical preparation version.
+
+- Jasper must rewrite and review the narrative sections in his own words, explain the code, and record his own review decisions in `ai_log/`.
+- Add the student-written report (PDF or Markdown, at most four pages), including findings, limitations, and reflection on AI assistance.
+- Add final PowerPoint or PDF presentation slides under `slides/`.
+- Check the final assignment and submit the public repository URL in Canvas when these items are complete.
