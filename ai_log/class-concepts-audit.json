@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-04",
+  "scope": "Read-only source comparison of the current FIN410 Project 2 notebook and CLI with the downloaded FIN410 notebooks and Project 1. All cell indexes are zero-based and count markdown cells.",
+  "project_notebook": "FIN410_Project_2_Bank_Marketing/FIN410_Project_2_Bank_Marketing.ipynb",
+  "project_notebook_sha256": "84e668af39afae944ae39459f32a96b0cdbb898deca42e157e0d640e055cc11c",
+  "source_map_reviewed": "FIN410_Project_2_Bank_Marketing/ai_log/revision-coding.md",
+  "verdict": "All seven predictive model families are grounded in FIN410 course examples or submitted Project 1. The project directly reuses several code patterns and adapts others for the bank data and call-cap objective. The complete implementation includes project-specific experiment and evaluation logic as well as run and reproducibility infrastructure.",
+  "model_evidence": [
+    {
+      "model": "Logistic regression",
+      "project_cells": [
+        7,
+        13
+      ],
+      "course_evidence": "LogisticRegressionNotebook__Ch04-classification-lab.ipynb.ipynb cells 127\u2013128 explain C and execute LogisticRegression(C=1e10, solver='liblinear'), fit and predict_proba.",
+      "assessment": "Direct estimator and scoring pattern. The C grid of 0.01 and 1.0, max_iter, seed and top-ranked selection are project choices."
+    },
+    {
+      "model": "Linear discriminant analysis",
+      "project_cells": [
+        7,
+        13
+      ],
+      "course_evidence": "10206557__Chapter 4 - Logistic Regression_ LDA_ QDA_ and KNN py.ipynb cells 38 and 43 execute default LinearDiscriminantAnalysis.fit and predict_proba. LogisticRegressionNotebook__Ch04-classification-lab.ipynb.ipynb cell 63 accesses the positive class probability column.",
+      "assessment": "Direct default-estimator and probability-scoring pattern. The bank predictors and call ranking are project applications."
+    },
+    {
+      "model": "K-nearest neighbors",
+      "project_cells": [
+        7,
+        13
+      ],
+      "course_evidence": "10206557__Chapter 4 - Logistic Regression_ LDA_ QDA_ and KNN py.ipynb cells 52\u201353 execute KNeighborsClassifier at two k values. LogisticRegressionNotebook__Ch04-classification-lab.ipynb.ipynb cells 111\u2013114 explain and implement scaling, and 125\u2013126 tune k in a loop with predict.",
+      "assessment": "Direct estimator and tuning concept. Positive-class predict_proba for rankings, k=25 and 75, and the bank features are project adaptations. Training-only scaling directly follows Project 1."
+    },
+    {
+      "model": "Radial SVM",
+      "project_cells": [
+        7,
+        13
+      ],
+      "course_evidence": "10206566__Chapter 9 - Support Vector Machines py.ipynb cell 35 executes SVC(C=1.0, kernel='rbf', gamma=0.02) and fits it. Cell 48 uses decision_function on training and test data as ROC scores.",
+      "assessment": "Exact estimator settings and direct decision-score method. Using those scores to order calls is project-specific."
+    },
+    {
+      "model": "Random forest",
+      "project_cells": [
+        7,
+        13
+      ],
+      "course_evidence": "10206544__German-Credit-Card-To-Be-Filled-Example.ipynb cell 0 and 10206565__Chapter 8 - Tree-based Methods py.ipynb cell 0 import RandomForestClassifier. The latter uses depth 6 on DecisionTreeClassifier in cell 31 and fits RandomForestRegressor with n_estimators and max_features in cells 49 and 54. Google Colab_ Tree-Based-Python-Notebook__Ch08-baggboost-lab.ipynb.ipynb cells 5, 55 and 61 fit RandomForestRegressor, and markdown cell 60 describes the classifier's square-root feature default.",
+      "assessment": "Course classifier import and class forest concept, with executable regressor patterns adapted to binary classification. No executable RandomForestClassifier construction was found across the 45 downloaded/student FIN410 notebooks checked. Forest leaf-size settings, the numeric grid, probability scoring for the bank target, and n_jobs=1 are project choices."
+    },
+    {
+      "model": "Gradient boosting",
+      "project_cells": [
+        7,
+        13
+      ],
+      "course_evidence": "Google Colab_ Tree-Based-Python-Notebook__Ch08-baggboost-lab.ipynb.ipynb cell 5 imports GradientBoostingRegressor as GBR, markdown cell 66 explicitly names GradientBoostingClassifier for classification, and code cell 67 fits GBR with n_estimators, learning_rate, max_depth and random_state.",
+      "assessment": "Course concept and explicitly named classifier counterpart, with the runnable regressor example adapted to binary response. No executable GradientBoostingClassifier instance was found across the 45 downloaded/student FIN410 notebooks checked. The fitted settings and probability ranking are project choices."
+    },
+    {
+      "model": "Multilayer perceptron",
+      "project_cells": [
+        7,
+        13
+      ],
+      "course_evidence": "FIN410_Project_1_JF.ipynb cells 5 and 8 execute MLPClassifier with max_iter=1000, early_stopping=True, validation_fraction=0.15 and predict_proba(X_test)[:, 1]. Cell 11 includes (32,) and (32, 16). 10206544__German-Credit-Card-To-Be-Filled-Example.ipynb cells 0 and 13 also import and fit MLPClassifier.",
+      "assessment": "Direct reuse of Project 1's MLP pattern and two of its architectures, with a different seed and outer evaluation split."
+    }
+  ],
+  "workflow_evidence": [
+    {
+      "workflow": "Data split, validation and final refit",
+      "project_cells": [
+        9,
+        13,
+        14,
+        16
+      ],
+      "assessment": "The source-order 60/20/20 partitions and recent-half sensitivity are project-specific. LogisticRegressionNotebook__Ch04-classification-lab.ipynb.ipynb cells 29\u201330 demonstrate a time-ordered train/test split by year. FIN410_Project_1_JF.ipynb cells 11 and 13 demonstrate a validation grid, source-order row slices for the separate final block and a final fit, with shuffled five-fold validation in the development rows. Project 2 uses a fixed validation block and refits on train plus validation."
+    },
+    {
+      "workflow": "Encoding, scaling and confusion matrix",
+      "project_cells": [
+        11,
+        13,
+        19
+      ],
+      "assessment": "FIN410_Project_1_JF.ipynb cell 8 directly matches fitting-row get_dummies, scoring get_dummies/reindex with zero fill and fit_transform/transform on separate partitions. Its cell 15 directly matches the confusion_matrix, Blues imshow, threshold and itertools.product labeling pattern. Project 2 skips scaling for trees and defines the matrix's predicted class by the call cap."
+    },
+    {
+      "workflow": "Feature availability and feature-group ablation",
+      "project_cells": [
+        11,
+        13
+      ],
+      "assessment": "Bank-only feature rules exclude duration, subtract one from campaign and compare models after dropping the seven predefined economic/calendar fields. Comparing predictor subsets is a course concept (Google-Colab-on-variable-Selection__1dUVFX2pvwS9ZbHvm7O-bFcmaYAfRUu0p.ipynb cells 7, 28 and 47). The bank check uses two predefined feature sets and does not implement stepwise or best-subset search."
+    },
+    {
+      "workflow": "Call-budget ranking, gains and AUROC",
+      "project_cells": [
+        11,
+        14,
+        16,
+        17,
+        19
+      ],
+      "assessment": "The project defines stable descending score order, a floored 20% call count, top-cap precision and recall, expected random calling, cumulative gains and budget-based confusion labels. LogisticRegressionNotebook__Ch04-classification-lab.ipynb.ipynb cells 122\u2013128 compare precision among predicted positives against random guessing and fit two class examples. 10206549__Unsupervised_methods_python3-FIN410.ipynb cell 3 uses np.argsort for movie IDs and 10206608__Chapter 10 - Unsupervised Learning-Updated.ipynb cell 12 uses np.cumsum for PCA variance. These examples inform the components, and the fixed-cap combination is project-specific. Use ChatGPT for Prediction of Tabular data__1yI0LtQa1UevOaQ34QPuBaK2yNRNBULFR.ipynb cells 0 and 38 import and call roc_auc_score. Average precision and the precision\u2013recall plot are original baseline artifacts and are not computed by the current model comparison."
+    },
+    {
+      "workflow": "Execution and reproducibility",
+      "project_cells": [
+        6,
+        7,
+        8,
+        9,
+        13,
+        14,
+        16,
+        17,
+        19
+      ],
+      "assessment": "Colab clone and dependency setup, download and CSV verification, plan hashes, JSON/CSV/PNG persistence, threadpoolctl and n_jobs=1, and bank_marketing.py compiling and executing the checked-in Python cells are infrastructure. The CLI contains no separate estimator implementation."
+    }
+  ],
+  "source_map_corrections": [
+    "The Ch04 Colab row's 'train-only scaling' claim is incorrect for cells 112\u2013116. Cell 114 fits on all Caravan feature rows and cell 118 splits the already-transformed matrix. Cite Project 1 cell 8 for the actual train-only implementation.",
+    "The Ch04 Colab row's 'contacts selected under a resource constraint' phrase overstates cells 122\u2013128. Those cells count and evaluate predicted-positive records and compare the precision with random guessing, without imposing a common call cap. The 20% top-score policy and gains evaluation are Project 2 code.",
+    "Add Ch04 Colab cell 63 or local Chapter 4 cell 43 when identifying executable LDA posterior probabilities. The current local Chapter 4 cell range ends at 42.",
+    "Describe the random forest as a course classifier import plus an adapted regression fit pattern. The cited German Credit notebook fits an MLP in cell 13. The cited tree labs run RandomForestRegressor for the forest fits. Retain the existing explicit distinction between boosting classifier prose and executable boosting regressor code."
+  ],
+  "verification_limits": "Static source comparison only. The audit does not rerun model fitting or establish performance and does not assume prior-project archives use only course code.",
+  "source_map_corrections_status": "Applied to ai_log/revision-coding.md on 2026-12-04; code and saved model results unchanged."
+}

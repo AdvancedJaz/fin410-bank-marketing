@@ -24,3 +24,11 @@ Codex checked the candidate definitions against course code, corrected two newli
 Full command-line and notebook runs independently regenerated identical saved metrics, selections, and figures. The five tests, reduced-grid run, report page count, presentation tables, and document renders were checked. Colab setup was checked locally with simulated clone/install calls; a hosted Colab run has not been verified.
 
 Jasper still needs to run and understand the notebook, revise the written drafts into his own words, and record his actual review decisions and any manual edits here before submitting.
+
+## Report revision and class-concept audit (December 4, 2026)
+
+Jasper asked: “Ok for the report, give it a dedicated apa title page (excluded in page count in addition to references). I want to verify you only used concepts from the class to do the assignment so far. then each section right now is too small to warrent its own title. put yourself in my shoes, and give justifications for why we did things certain way in order to make it a bit bulkier”
+
+Codex consolidated the short sections into three broader headings, expanded the reasons for the ranking metric, data preparation, source-order split, model comparison, and validation selection, and added a separate APA student title page and references page. The report now has four body pages and six total pages, with 12-point Times New Roman, double spacing, and one-inch margins. First-person reasoning describes the documented project decisions; it does not assert unreported student runs or manual checks. This remains an AI-assisted draft for Jasper’s own review and revision.
+
+The [class-concept audit](class-concepts-audit.json) checks all seven model families against 45 downloaded/student notebooks. Forest and boosting classifiers adapt executable regression examples; the custom call cap, gains, feature groups, recency comparison, and reproduction helpers are project-specific. Codex corrected the source map: training-only scaling comes from Project 1, the Chapter 4 precision example has no fixed call cap, and LDA probability scoring has explicit cell references. No modeling code, fitted settings, or saved numerical results changed.

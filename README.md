@@ -87,8 +87,10 @@ See the [revision coding record](ai_log/revision-coding.md) for class notebook f
 
 The validation-selected model and all family comparisons are reported even when another model scores higher on the final block. Selection was not changed to match the final-block ranking. New, unseen future data would be needed for a fresh confirmatory test.
 
-- [Report draft](report/FIN410_Project_2_Report_Draft.pdf) — within the four-page limit, with findings, limitations, and an accurately attributed AI-workflow discussion.
+- [Report draft](report/FIN410_Project_2_Report_Draft.pdf) — four pages of body text plus a separate APA title page and references page, following Jasper’s requested page-count treatment; includes findings, limitations, and an accurately attributed AI-workflow discussion.
 - [Final presentation draft](slides/FIN410_Project_2_Final_Presentation.pptx) — five-minute project and lessons-learned presentation.
+- [Editable Google Docs report](https://docs.google.com/document/d/13019OLMMtmrV8DO28tIiHq45D4yxzEU5BaoBCaMir-E/edit) and [Google Slides presentation](https://docs.google.com/presentation/d/1og28XXkZuMggFMVBkltEeqq_OnPOiKt9okKe-5GeYkg/edit) — school-account copies; the committed PDF/PPTX files remain available without Google access.
+- [Class-concept audit](ai_log/class-concepts-audit.json) — verified course sources and explicit adaptations.
 - [AI assistance record](ai_log/README.md) — prompts, outputs, review decisions, and the distinction between AI work and student work.
 
 Before submission, Jasper should run and review the notebook, revise drafted prose into his own words, add his actual reflection and manual changes to the AI log, and choose the December 8 or December 10 presentation slot with the instructor. Submit the public repository URL in Canvas only after that review. No Canvas submission or sign-up email has been sent by this workflow.
