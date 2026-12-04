@@ -28,18 +28,47 @@
       "prevalence": 0.3083272638990046
     }
   },
-  "selected_model_from_validation": "random_forest",
+  "selected_model_from_validation": "gradient_boosting",
   "selected_parameters_by_model": {
+    "gradient_boosting": {
+      "max_depth": 1,
+      "n_estimators": 100,
+      "learning_rate": 0.1
+    },
     "logistic_regression": {
-      "C": 0.01,
-      "class_weight": null
+      "C": 0.01
+    },
+    "linear_discriminant_analysis": {},
+    "support_vector_machine": {
+      "C": 1.0,
+      "gamma": 0.02
     },
     "random_forest": {
       "max_depth": 6,
       "min_samples_leaf": 10,
+      "max_features": "sqrt",
       "n_estimators": 120
+    },
+    "neural_network": {
+      "hidden_layer_sizes": [
+        32
+      ]
+    },
+    "nearest_neighbors": {
+      "n_neighbors": 75
     }
   },
+  "selected_training_settings_by_model": {
+    "gradient_boosting": "no_macro_calendar",
+    "logistic_regression": "no_macro_calendar",
+    "linear_discriminant_analysis": "no_macro_calendar",
+    "support_vector_machine": "no_macro_calendar",
+    "random_forest": "recent_half",
+    "neural_network": "full",
+    "nearest_neighbors": "no_macro_calendar"
+  },
+  "validation_plan_sha256": "9c85d32107c736e31322722fdd03b6ba24d15465f60a68e60a908ccbb77516f0",
+  "test_interpretation": "Exploratory reuse of the final block scored in the original experiment.",
   "metrics": [
     {
       "split": "validation",
@@ -48,8 +77,7 @@
       "positives_captured": 182.33357611070647,
       "recall_at_20": 0.19992716678805536,
       "precision_at_20": 0.11070648215586307,
-      "auroc": 0.5,
-      "average_precision": 0.11070648215586307
+      "auroc": 0.5
     },
     {
       "split": "test",
@@ -58,48 +86,133 @@
       "positives_captured": 507.8150036416606,
       "recall_at_20": 0.19992716678805536,
       "precision_at_20": 0.3083272638990046,
-      "auroc": 0.5,
-      "average_precision": 0.3083272638990046
+      "auroc": 0.5
+    },
+    {
+      "split": "validation",
+      "model": "gradient_boosting",
+      "calls": 1647,
+      "positives_captured": 309,
+      "recall_at_20": 0.33881578947368424,
+      "precision_at_20": 0.18761384335154827,
+      "auroc": 0.6079832823253877
+    },
+    {
+      "split": "test",
+      "model": "gradient_boosting",
+      "calls": 1647,
+      "positives_captured": 972,
+      "recall_at_20": 0.3826771653543307,
+      "precision_at_20": 0.5901639344262295,
+      "auroc": 0.6865423494360503
     },
     {
       "split": "validation",
       "model": "logistic_regression",
       "calls": 1647,
-      "positives_captured": 89,
-      "recall_at_20": 0.09758771929824561,
-      "precision_at_20": 0.054037644201578625,
-      "auroc": 0.49070848659664446,
-      "average_precision": 0.09963910067452268
+      "positives_captured": 274,
+      "recall_at_20": 0.30043859649122806,
+      "precision_at_20": 0.16636308439587127,
+      "auroc": 0.6029877814417288
     },
     {
       "split": "test",
       "model": "logistic_regression",
       "calls": 1647,
-      "positives_captured": 981,
-      "recall_at_20": 0.3862204724409449,
-      "precision_at_20": 0.5956284153005464,
-      "auroc": 0.7027178344107478,
-      "average_precision": 0.5321790715753558
+      "positives_captured": 1001,
+      "recall_at_20": 0.39409448818897636,
+      "precision_at_20": 0.6077717061323619,
+      "auroc": 0.7011413384444881
+    },
+    {
+      "split": "validation",
+      "model": "linear_discriminant_analysis",
+      "calls": 1647,
+      "positives_captured": 246,
+      "recall_at_20": 0.26973684210526316,
+      "precision_at_20": 0.1493624772313297,
+      "auroc": 0.5724894302196933
+    },
+    {
+      "split": "test",
+      "model": "linear_discriminant_analysis",
+      "calls": 1647,
+      "positives_captured": 1005,
+      "recall_at_20": 0.3956692913385827,
+      "precision_at_20": 0.6102003642987249,
+      "auroc": 0.6976990476006224
+    },
+    {
+      "split": "validation",
+      "model": "support_vector_machine",
+      "calls": 1647,
+      "positives_captured": 236,
+      "recall_at_20": 0.25877192982456143,
+      "precision_at_20": 0.143290831815422,
+      "auroc": 0.5471709748025537
+    },
+    {
+      "split": "test",
+      "model": "support_vector_machine",
+      "calls": 1647,
+      "positives_captured": 939,
+      "recall_at_20": 0.36968503937007874,
+      "precision_at_20": 0.5701275045537341,
+      "auroc": 0.6321907742183333
     },
     {
       "split": "validation",
       "model": "random_forest",
       "calls": 1647,
-      "positives_captured": 179,
-      "recall_at_20": 0.1962719298245614,
-      "precision_at_20": 0.10868245294474803,
-      "auroc": 0.5061208038181723,
-      "average_precision": 0.10954007074387154
+      "positives_captured": 235,
+      "recall_at_20": 0.2576754385964912,
+      "precision_at_20": 0.14268366727383122,
+      "auroc": 0.543914054604844
     },
     {
       "split": "test",
       "model": "random_forest",
       "calls": 1647,
-      "positives_captured": 938,
-      "recall_at_20": 0.36929133858267715,
-      "precision_at_20": 0.5695203400121432,
-      "auroc": 0.7330150377394472,
-      "average_precision": 0.5226368396188473
+      "positives_captured": 948,
+      "recall_at_20": 0.3732283464566929,
+      "precision_at_20": 0.575591985428051,
+      "auroc": 0.7332092625399711
+    },
+    {
+      "split": "validation",
+      "model": "neural_network",
+      "calls": 1647,
+      "positives_captured": 219,
+      "recall_at_20": 0.24013157894736842,
+      "precision_at_20": 0.13296903460837886,
+      "auroc": 0.5727163317623843
+    },
+    {
+      "split": "test",
+      "model": "neural_network",
+      "calls": 1647,
+      "positives_captured": 912,
+      "recall_at_20": 0.3590551181102362,
+      "precision_at_20": 0.5537340619307832,
+      "auroc": 0.6921187293234536
+    },
+    {
+      "split": "validation",
+      "model": "nearest_neighbors",
+      "calls": 1647,
+      "positives_captured": 209,
+      "recall_at_20": 0.22916666666666666,
+      "precision_at_20": 0.12689738919247115,
+      "auroc": 0.5309582908267118
+    },
+    {
+      "split": "test",
+      "model": "nearest_neighbors",
+      "calls": 1647,
+      "positives_captured": 989,
+      "recall_at_20": 0.3893700787401575,
+      "precision_at_20": 0.6004857316332726,
+      "auroc": 0.6779212142401118
     }
   ]
 }

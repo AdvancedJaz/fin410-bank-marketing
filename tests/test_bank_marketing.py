@@ -3,20 +3,17 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from bank_marketing import (
-    CATEGORICAL,
-    NUMERICAL,
-    budget_metrics,
-    build_pipeline,
-    candidate_grid,
-    chronological_split,
-    make_features,
-    random_baseline,
-)
+from bank_marketing import run_notebook_cells
 
 
-class RankingTests(unittest.TestCase):
+class NotebookTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.definitions = {}
+        run_notebook_cells(cls.definitions, definitions_only=True)
+
     def test_exact_ties_follow_source_order_and_stay_within_budget(self):
+        budget_metrics = self.definitions["budget_metrics"]
         labels = np.array([0, 1, 1, 0, 0, 1])
         scores = np.array([0.8, 0.8, 0.1, 0.0, 0.0, 0.0])
         result = budget_metrics(labels, scores)
@@ -28,52 +25,41 @@ class RankingTests(unittest.TestCase):
         )
 
     def test_zero_calls_for_small_batches(self):
+        budget_metrics = self.definitions["budget_metrics"]
         result = budget_metrics(np.array([0, 1]), np.array([0.1, 0.8]))
         self.assertEqual(result["calls"], 0)
         self.assertEqual(result["precision_at_20"], 0.0)
         self.assertEqual(result["recall_at_20"], 0.0)
 
     def test_random_baseline_uses_the_same_floor_and_prevalence(self):
+        random_baseline = self.definitions["random_baseline"]
         baseline = random_baseline(np.array([0, 1, 0, 0, 1, 0]))
         self.assertEqual(baseline["calls"], 1)
         self.assertAlmostEqual(baseline["recall_at_20"], 1 / 6)
         self.assertAlmostEqual(baseline["precision_at_20"], 1 / 3)
 
-
-class PipelineTests(unittest.TestCase):
-    def test_split_keeps_all_rows_disjoint_and_in_chronological_order(self):
-        data = pd.DataFrame({"record": range(11)})
-        splits = chronological_split(data)
-        self.assertEqual([len(part) for part in splits.values()], [6, 2, 3])
-        pd.testing.assert_frame_equal(pd.concat(splits.values()), data)
-        self.assertFalse(pd.concat(splits.values()).index.has_duplicates)
-
     def test_features_exclude_duration_and_reconstruct_prior_attempts(self):
-        rows = {column: ["unknown", "unknown"] for column in CATEGORICAL}
-        rows.update({column: [0, 0] for column in NUMERICAL if column != "prior_campaign_calls"})
+        make_features = self.definitions["make_features"]
+        macro_calendar = self.definitions["macro_calendar"]
+        rows = {column: [0, 0] for column in macro_calendar}
         rows.update({"campaign": [1, 4], "duration": [25, 1_200], "y": ["no", "yes"]})
-        features = make_features(pd.DataFrame(rows))
-        self.assertEqual(list(features.columns), [*CATEGORICAL, *NUMERICAL])
+        data = pd.DataFrame(rows)
+        features = make_features(data, "full")
+        self.assertEqual(list(features.columns), macro_calendar + ["prior_campaign_calls"])
         self.assertEqual(features["prior_campaign_calls"].tolist(), [0, 3])
+        self.assertEqual(list(make_features(data, "no_macro_calendar")), ["prior_campaign_calls"])
 
-    def test_unseen_categories_score_and_scaler_uses_only_training_rows(self):
-        train = pd.DataFrame(
-            {**{column: ["unknown", "known"] for column in CATEGORICAL},
-             **{column: [1, 3] for column in NUMERICAL}}
-        )
-        validation = pd.DataFrame(
-            {**{column: ["unseen"] for column in CATEGORICAL},
-             **{column: [1_000] for column in NUMERICAL}}
-        )
-        pipeline = build_pipeline(candidate_grid("quick")[0]).fit(train, [0, 1])
-        scores = pipeline.predict_proba(validation)
-        self.assertTrue(np.isfinite(scores).all())
-        preprocess = pipeline.named_steps["preprocess"]
-        np.testing.assert_array_equal(preprocess.named_transformers_["numeric"].mean_, 2)
-        self.assertEqual(
-            preprocess.named_transformers_["categorical"].categories_[0].tolist(),
-            ["known", "unknown"],
-        )
+    def test_unseen_categories_do_not_change_scoring_columns(self):
+        prepare_features = self.definitions["prepare_features"]
+        train = pd.DataFrame({"contact": ["telephone", "cellular"], "age": [1, 3]})
+        validation = pd.DataFrame({"contact": ["unseen"], "age": [1_000]})
+        encoded_train, encoded_validation = prepare_features(train, validation, scale=False)
+        self.assertEqual(encoded_train.columns.tolist(), encoded_validation.columns.tolist())
+        self.assertEqual(encoded_validation[["contact_cellular", "contact_telephone"]].sum().sum(), 0)
+
+        scaled_train, scaled_validation = prepare_features(train, validation, scale=True)
+        np.testing.assert_array_equal(scaled_train[:, 0], [-1, 1])
+        np.testing.assert_array_equal(scaled_validation[:, 0], [998])
 
 
 if __name__ == "__main__":

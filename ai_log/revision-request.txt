@@ -1,0 +1,3 @@
+User request for this revision:
+
+Please do this section. Also mess around and experiment with the models, see if you can do any better. Dont use any code not used in one of the downloaded jupiter notebooks or project 1 tho, unless absolutley nessasary. we want to format it in the same way as similar as possible to them. then use the ai writing guide to do the next portions and make all the deliverirables.
