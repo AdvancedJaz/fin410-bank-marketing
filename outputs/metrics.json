@@ -1,0 +1,105 @@
+{
+  "mode": "full",
+  "seed": 410,
+  "data_url": "https://archive.ics.uci.edu/static/public/222/bank+marketing.zip",
+  "data_sha256": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "call_budget_fraction": 0.2,
+  "recall_target": 0.4,
+  "split_summary": {
+    "train": {
+      "rows": 24712,
+      "row_start_inclusive": 0,
+      "row_end_exclusive": 24712,
+      "positives": 1188,
+      "prevalence": 0.04807381029459372
+    },
+    "validation": {
+      "rows": 8238,
+      "row_start_inclusive": 24712,
+      "row_end_exclusive": 32950,
+      "positives": 912,
+      "prevalence": 0.11070648215586307
+    },
+    "test": {
+      "rows": 8238,
+      "row_start_inclusive": 32950,
+      "row_end_exclusive": 41188,
+      "positives": 2540,
+      "prevalence": 0.3083272638990046
+    }
+  },
+  "selected_model_from_validation": "random_forest",
+  "selected_parameters_by_model": {
+    "logistic_regression": {
+      "C": 0.01,
+      "class_weight": null
+    },
+    "random_forest": {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "n_estimators": 120
+    }
+  },
+  "metrics": [
+    {
+      "split": "validation",
+      "model": "random_calling",
+      "calls": 1647,
+      "positives_captured": 182.33357611070647,
+      "recall_at_20": 0.19992716678805536,
+      "precision_at_20": 0.11070648215586307,
+      "auroc": 0.5,
+      "average_precision": 0.11070648215586307
+    },
+    {
+      "split": "test",
+      "model": "random_calling",
+      "calls": 1647,
+      "positives_captured": 507.8150036416606,
+      "recall_at_20": 0.19992716678805536,
+      "precision_at_20": 0.3083272638990046,
+      "auroc": 0.5,
+      "average_precision": 0.3083272638990046
+    },
+    {
+      "split": "validation",
+      "model": "logistic_regression",
+      "calls": 1647,
+      "positives_captured": 89,
+      "recall_at_20": 0.09758771929824561,
+      "precision_at_20": 0.054037644201578625,
+      "auroc": 0.49070848659664446,
+      "average_precision": 0.09963910067452268
+    },
+    {
+      "split": "test",
+      "model": "logistic_regression",
+      "calls": 1647,
+      "positives_captured": 981,
+      "recall_at_20": 0.3862204724409449,
+      "precision_at_20": 0.5956284153005464,
+      "auroc": 0.7027178344107478,
+      "average_precision": 0.5321790715753558
+    },
+    {
+      "split": "validation",
+      "model": "random_forest",
+      "calls": 1647,
+      "positives_captured": 179,
+      "recall_at_20": 0.1962719298245614,
+      "precision_at_20": 0.10868245294474803,
+      "auroc": 0.5061208038181723,
+      "average_precision": 0.10954007074387154
+    },
+    {
+      "split": "test",
+      "model": "random_forest",
+      "calls": 1647,
+      "positives_captured": 938,
+      "recall_at_20": 0.36929133858267715,
+      "precision_at_20": 0.5695203400121432,
+      "auroc": 0.7330150377394472,
+      "average_precision": 0.5226368396188473
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Actual delegation prompt
+
+The coordinating Codex agent sent the following task to the coding agent. The excerpt starts at the objective and ends before file ownership, handoff, and coordination instructions.
+
+> Objective complete reproducible Python sklearn pipeline and executable notebook suitable Colab, public UCI Bank Marketing bank-additional-full.csv 41,188 records20features orderedchronologically May2008Nov2010, target y yes/no. Publicdata downloader withsource/license, no data committed. logistic regression vs randomforest, 60/20/20 chronological train/validation/test. Inputs only available before call, dropduration and justify audit campaign/contact/day_of_week safe based scoring moment; economicfeatures fine published. Handleunknowncats, no preprocessing leakage, tune smallfixedgridvalidation ONLY; selectbestbyrecall at20%, deterministictie policy. Testfinalmodels for comparison disclosed no retuning. Reportrecall@20/precision@20/AUROC/AP, random baseline expectedrecall20% and baseprecision. Target40% aspirational. Actualresultsneverinvent. Fixedseed, savedmetricsjson/CSV figures, pinrequirements actualversions, CLI command quick/full <=30min, reproducibility README freshclone steps Pythonversion, dataURL/CCBY4.0. Implement meaningful tests e.g metric ties/small sizes, splitdisjoint, noleakage maybe tests light.
+
+Codex located an existing Python 3.11 class environment, extracted the official dataset, and checked the file's source documentation before implementing the feature treatment. The coding agent interpreted the campaign count as prior calls plus the indexed call and implemented the subtraction. The original instructions did not specify the exact grids, tie rule, fixed seed, or handling of the documented 999-day sentinel. Those choices are recorded in the technical README and the source files.
+
+This entry records a task one Codex agent gave another. It contains no claims about student-authored edits.
