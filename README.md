@@ -79,6 +79,17 @@ The single modeling entry point runs all configurations and regenerates the repo
 
 The [notebook](FIN410_Project_2_Bank_Marketing.ipynb) shows each step and its outputs. [Open it in Colab](https://colab.research.google.com/github/AdvancedJaz/fin410-bank-marketing/blob/main/FIN410_Project_2_Bank_Marketing.ipynb). Its setup cell handles public repository files and dependencies in Colab. Local execution starts from the cloned repository after installing `requirements.txt`.
 
+The preserved original two-model comparison can also be reproduced from the repository history, using the same activated Python environment:
+
+```sh
+git worktree add --detach ../fin410-original-baseline 36522ed
+cd ../fin410-original-baseline
+python download_data.py
+python bank_marketing.py --mode full
+```
+
+This writes the original comparison in the separate worktree. The main checkout contains the revised 39-configuration results.
+
 ## Class Code Sources and Necessary Additions
 
 See the [revision coding record](ai_log/revision-coding.md) for class notebook filenames, cell references, borrowed patterns, and the code needed specifically for this project. Download/checksum verification, the call-budget metric and stable ranking, saved experiment records, notebook execution from the CLI, Colab setup, and numerical thread limits support access, repeatability, or the custom objective. They are separated from the modeling patterns used in class. The original course notebooks are not redistributed here.
