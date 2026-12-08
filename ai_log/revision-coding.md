@@ -33,3 +33,18 @@ The rest of the AI assistance record describes the original implementation. This
 ## Verification
 
 Codex ran the full CLI and all 11 notebook code cells independently with the pinned packages. The notebook ran in an in-process Jupyter kernel from a fresh project directory after extraction and checksum verification of the UCI CSV. The two runs produced byte-identical metrics, validation ledger, selection record, confusion matrix, and exported figures. Codex checked the figures visually, verified the original baseline files against the earlier commit, and ran five unit tests. The Google Colab setup was checked locally with simulated clone and package installation calls.
+
+## Additional graph sources (December 8, 2026)
+
+The nine additional figures reuse plotting patterns already present in the downloaded course notebooks. Cell indexes remain zero-based and include Markdown. The source data, grouping choices, descriptive comparisons, labels, and chart explanations apply those patterns to this project. They are additional display code, not new model methods.
+
+| Source | Cells | Pattern adapted |
+| --- | --- | --- |
+| `Homework1_JF.ipynb` | 25 | pandas vertical bar chart. |
+| `10206546__Chapter 2 - Introduction to Python.ipynb` | 14, 16, 34 | Scatter and histogram with bin and color options. |
+| `PythonNotebookChapter2__Ch02-statlearn-lab.ipynb.ipynb` | 100, 103, 115, 246, 255 | Subplot layout, scatterplot, and histogram. |
+| `10206565__Chapter 8 - Tree-based Methods py.ipynb` | 6, 44, 55, 60 | Paired histogram panels, scatter comparison, and sorted horizontal bars. The new figures use bars for counts, rates, and recall rather than adding feature importance. |
+| `10206566__Chapter 9 - Support Vector Machines py.ipynb` | 48, 58 | Labeled score chart panels and response counts. |
+| `Unsupervised-Learning-Scripts__Ch12-unsup-lab.ipynb.ipynb` | 113 | Cross-tabulation of groups and outcomes. |
+| `FIN410_Project_1_JF.ipynb` | 15 | Numeric annotations and labeled axes. |
+| Project 2 notebook at `35e89bb` | 17, 19 | Saving and displaying figures, plus call budget and target lines. |
