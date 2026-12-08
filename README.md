@@ -77,7 +77,7 @@ python bank_marketing.py --mode full
 
 The single modeling entry point runs all configurations and regenerates the reported tables and figures in `outputs/`. The separate reduced-grid check is `python bank_marketing.py --mode quick`; it writes to `quick_outputs/` and can select different settings. Run the checks with `python -m unittest discover -s tests -v`.
 
-The [notebook](FIN410_Project_2_Bank_Marketing.ipynb) shows each step and its outputs. [Open it in Colab](https://colab.research.google.com/github/AdvancedJaz/fin410-bank-marketing/blob/main/FIN410_Project_2_Bank_Marketing.ipynb). Its setup cell handles public repository files and dependencies in Colab. Local execution starts from the cloned repository after installing `requirements.txt`.
+The [notebook](FIN410_Project_2_Bank_Marketing.ipynb) shows each step and its outputs, explains why each model was included, and includes a presentation walkthrough for the gains chart and confusion matrix. [Open it in Colab](https://colab.research.google.com/github/AdvancedJaz/fin410-bank-marketing/blob/main/FIN410_Project_2_Bank_Marketing.ipynb). Its setup cell handles public repository files and dependencies in Colab. Local execution starts from the cloned repository after installing `requirements.txt`.
 
 The preserved original two-model comparison can also be reproduced from the repository history, using the same activated Python environment:
 
@@ -99,7 +99,7 @@ See the [revision coding record](ai_log/revision-coding.md) for class notebook f
 The validation-selected model and all family comparisons are reported even when another model scores higher on the final block. Selection was not changed to match the final-block ranking. New, unseen future data would be needed for a fresh confirmatory test.
 
 - [Report draft](report/FIN410_Project_2_Report_Draft.pdf) — four pages of body text plus a separate APA title page and references page, following Jasper’s requested page-count treatment; includes findings, limitations, and an accurately attributed AI-workflow discussion.
-- [Final presentation draft](slides/FIN410_Project_2_Final_Presentation.pptx) — five-minute project and lessons-learned presentation.
+- [Final presentation draft](slides/FIN410_Project_2_Final_Presentation.pptx) — 12 slides with saved model charts, a spoken script timed at about five minutes, and optional explanations for questions.
 - [Editable Google Docs report](https://docs.google.com/document/d/13019OLMMtmrV8DO28tIiHq45D4yxzEU5BaoBCaMir-E/edit) and [Google Slides presentation](https://docs.google.com/presentation/d/1og28XXkZuMggFMVBkltEeqq_OnPOiKt9okKe-5GeYkg/edit) — school-account copies; the committed PDF/PPTX files remain available without Google access.
 - [Class-concept audit](ai_log/class-concepts-audit.json) — verified course sources and explicit adaptations.
 - [AI assistance record](ai_log/README.md) — prompts, outputs, review decisions, and the distinction between AI work and student work.
